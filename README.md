@@ -1,12 +1,20 @@
-# Raksha — Disaster & Emergency Medical Response Network
+# Raksha — An AI-Enabled Smart Ambulance
 
-> **Core Goal**: Reduce the critical delay between a medical emergency and life-saving treatment by connecting patients, doctors, ambulances, paramedics, hospitals, and emergency control rooms in one unified, role-isolated response network.
+> **Smart India Hackathon 2026** | **Problem Statement ID:** `SIH26203` | **Theme:** Smart Vehicles | **Category:** Software  
+> **Team:** `HEXTECHBPPIMT` (Team ID: `165202`) | **Live Demo:** https://rakshasih.vercel.app/
+
+> **Core Goal**: Reduce the critical delay between a medical emergency and life-saving treatment by connecting patients, smart ambulances, doctors, paramedics, hospitals, and emergency control rooms in one unified, role-isolated response network.
 
 ---
 
 ## Overview
 
-**Raksha** is a Smart India Hackathon (SIH) emergency coordination and disaster response web application. It combines **6 dedicated operational portals**, a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
+**Raksha** (*An AI-Enabled Smart Ambulance*) is a Smart India Hackathon (SIH 2026) emergency coordination and disaster response web application for *Problem Statement SIH26203 — Student Innovation: Creating intelligent devices to improve commutation sector.*
+
+It combines **6 dedicated operational portals** (the 5-role SIH ecosystem plus a dedicated **Paramedic** portal), a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
+
+### End-to-End Emergency Pipeline
+`1. Patient SOS (Live GPS)` → `2. AI Emergency Assessment` → `3. Smart Ambulance Selection` → `4. Vehicle Activated` → `5. GPS + Traffic + LiDAR Simulation` → `6. Dynamic Rerouting & Green Corridor` → `7. Live Monitoring (Vitals / 3D Digital Twin)` → `8. Doctor & Hospital Pre-Alert & Handover`
 
 > **Current Architecture Note**: Out of the box, the React frontend runs standalone by seeding initial data from `server/data.js` and persisting state in `localStorage` via `src/context/EmergencyContext.jsx`. A standalone Express REST API (`server/index.js`) and PostgreSQL reference schema (`server/schema.sql`) are also included in this repository. See [backend_integration_guide.md](backend_integration_guide.md) for wiring the frontend to the hosted API.
 
@@ -18,7 +26,7 @@
 | :--- | :--- | :--- |
 | **Patient Portal** | `src/portals/PatientPortal.jsx` | One-tap Emergency SOS with GPS capture, disaster/emergency categorization, triage assessment, live ambulance tracking, hospital resource directory, on-duty doctor directory, Medical QR card, and multilingual AI prescription simplifier (**English, Hindi, Bengali, Marathi, Tamil**). |
 | **Doctor Portal** | `src/portals/DoctorPortal.jsx` | Incoming emergency alerts with ETA and triage severity, Break-Glass emergency access override with audit logging, digital prescriptions & trauma bay orders, AI clinical history summary, and 3D Digital Twin inspection. |
-| **Ambulance Portal** | `src/portals/AmbulancePortal.jsx` | Turn-by-turn emergency routing, pre-trip equipment checklist, crew safety SOS, Digital Green Corridor organ transport workflow (cold ischemia timers, temperature telemetry, handover confirmation), LiDAR obstacle detection, and smart rerouting. |
+| **Ambulance Portal (Smart Ambulance)** | `src/portals/AmbulancePortal.jsx` | **Smart Ambulance** dispatch & matching, turn-by-turn emergency routing, pre-trip equipment checklist, crew safety SOS, Digital Green Corridor organ transport workflow (cold ischemia timers, temperature telemetry, handover confirmation), LiDAR obstacle detection, smart rerouting, and offline/SMS fallback telemetry. |
 | **Paramedic Portal** | `src/portals/ParamedicPortal.jsx` | Pre-hospital trauma workflow, Paramedic AI Assistant (`ParamedicAIAssistant.jsx`), pre-treatment equipment checklist (`PreTreatmentEquipmentChecklist.jsx`), live vitals & ECG logging, and 3D Digital Twin updates. |
 | **Hospital Portal** | `src/portals/HospitalPortal.jsx` | Real-time resource management (general beds, ICU beds, ventilators, oxygen reserves, blood bank inventory by group), incoming ambulance arrival countdowns, and trauma bay readiness. |
 | **Control Room Portal** | `src/portals/ControlRoomPortal.jsx` | City-wide emergency monitoring, Disaster Swarm Map, smart traffic signal preemption (Green Wave toggle), ambulance/hospital reassignment, multi-ambulance mass-casualty dispatch, inbound SMS feed, and audit log tracking. |
@@ -27,6 +35,7 @@
 
 ## Key Modules & Capabilities
 
+- **Smart Ambulance System**: Equipment-aware Smart Ambulance matching, live GPS & speed telemetry, turn-by-turn routing (`AmbulancePortal.jsx`), pre-trip equipment verification, crew safety SOS, LiDAR obstacle detection (`LidarObstacleDetector.jsx`), smart rerouting (`ReroutingSystem.jsx`), Digital Green Corridor coordination, and offline/SMS fallback support (`offlineSyncService.js`).
 - **3D Patient Digital Twin (`Three.js`)**: Real-time anatomical & physiological patient view (`DigitalTwin3D.jsx`, `DigitalTwinModal.jsx`, `digitalTwinService.js`) tracking live vitals, organ status, consciousness, GCS score, ECG rhythm, treatments, medications, and chronological event timeline.
 - **Live ECG & Audio Telemetry**: Real-time heart rate ECG waveform visualization (`HeartRateEcgGraph.jsx`) paired with synthesized monitor beep audio (`heartBeeper.js`).
 - **Offline-First & SMS Fallback Engine**: Supports 4 connectivity modes — `online`, `weak_network`, `offline`, and `sms_fallback` (`offlineSyncService.js`, `OfflineEmergencyTerminal.jsx`, `OfflineSmsBanner.jsx`, `InboundSmsFeed.jsx`) with local queueing, vitals buffering, and role-specific emergency SMS contacts.
@@ -46,7 +55,9 @@
 | **Utilities** | `qrcode`, `clsx`, `tailwind-merge` |
 | **Backend (Standalone API)** | Node.js, Express 4, CORS (in-memory store seeded from `server/data.js`) |
 | **Database Schema** | PostgreSQL reference schema (`server/schema.sql`) |
-| **Deployment** | Vercel SPA routing (`vercel.json`) |
+| **Deployment** | Vercel SPA routing (`vercel.json`) — Live at https://rakshasih.vercel.app/ |
+
+> **Roadmap (from SIH 2026 Architecture)**: Planned production extensions include WebSocket real-time streaming, PostGIS geospatial queries, Redis real-time caching, React Native mobile apps, and live hardware IoT/LiDAR sensor integration. In the current web prototype, telemetry and LiDAR detection run in simulation mode.
 
 ---
 
