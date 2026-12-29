@@ -9,7 +9,7 @@
 
 ## Overview
 
-**Raksha** (*An AI-Enabled Smart Ambulance*) is a Smart India Hackathon (SIH 2026) emergency coordination and disaster response web application for *Problem Statement SIH26203 — Student Innovation: Creating intelligent devices to improve commutation sector.*
+**Raksha** (*An AI-Enabled Smart Ambulance*) is a Smart India Hackathon (SIH 2026) smart ambulance and emergency response coordination platform for *Problem Statement SIH26203 — Student Innovation: Creating intelligent devices to improve commutation sector.*
 
 It combines **6 dedicated operational portals** (the 5-role SIH ecosystem plus a dedicated **Paramedic** portal), a real-time **Three.js 3D Patient Digital Twin**, **Offline-First & SMS Fallback** emergency communication, **GIS routing & LiDAR-assisted rerouting**, **Digital Green Corridor** management for organ transport and critical trauma, **Medical QR Identity**, and **multilingual AI decision-support** tools.
 
@@ -24,12 +24,12 @@ It combines **6 dedicated operational portals** (the 5-role SIH ecosystem plus a
 
 | Portal | File | Core Capabilities |
 | :--- | :--- | :--- |
-| **Patient Portal** | `src/portals/PatientPortal.jsx` | One-tap Emergency SOS with GPS capture, disaster/emergency categorization, triage assessment, live ambulance tracking, hospital resource directory, on-duty doctor directory, Medical QR card, and multilingual AI prescription simplifier (**English, Hindi, Bengali, Marathi, Tamil**). |
+| **Patient Portal** | `src/portals/PatientPortal.jsx` | One-tap Emergency SOS with GPS capture, emergency type categorization, triage assessment, live ambulance tracking, hospital resource directory, on-duty doctor directory, Medical QR card, and multilingual AI prescription simplifier (**English, Hindi, Bengali, Marathi, Tamil**). |
 | **Doctor Portal** | `src/portals/DoctorPortal.jsx` | Incoming emergency alerts with ETA and triage severity, Break-Glass emergency access override with audit logging, digital prescriptions & trauma bay orders, AI clinical history summary, and 3D Digital Twin inspection. |
 | **Ambulance Portal (Smart Ambulance)** | `src/portals/AmbulancePortal.jsx` | **Smart Ambulance** dispatch & matching, turn-by-turn emergency routing, pre-trip equipment checklist, crew safety SOS, Digital Green Corridor organ transport workflow (cold ischemia timers, temperature telemetry, handover confirmation), LiDAR obstacle detection, smart rerouting, and offline/SMS fallback telemetry. |
 | **Paramedic Portal** | `src/portals/ParamedicPortal.jsx` | Pre-hospital trauma workflow, Paramedic AI Assistant (`ParamedicAIAssistant.jsx`), pre-treatment equipment checklist (`PreTreatmentEquipmentChecklist.jsx`), live vitals & ECG logging, and 3D Digital Twin updates. |
 | **Hospital Portal** | `src/portals/HospitalPortal.jsx` | Real-time resource management (general beds, ICU beds, ventilators, oxygen reserves, blood bank inventory by group), incoming ambulance arrival countdowns, and trauma bay readiness. |
-| **Control Room Portal** | `src/portals/ControlRoomPortal.jsx` | City-wide emergency monitoring, Disaster Swarm Map, smart traffic signal preemption (Green Wave toggle), ambulance/hospital reassignment, multi-ambulance mass-casualty dispatch, inbound SMS feed, and audit log tracking. |
+| **Control Room Portal** | `src/portals/ControlRoomPortal.jsx` | City-wide emergency monitoring, Multi-Ambulance Swarm Map, smart traffic signal preemption (Green Wave toggle), ambulance/hospital reassignment, multi-ambulance mass-casualty dispatch, inbound SMS feed, and audit log tracking. |
 
 ---
 
@@ -39,7 +39,7 @@ It combines **6 dedicated operational portals** (the 5-role SIH ecosystem plus a
 - **3D Patient Digital Twin (`Three.js`)**: Real-time anatomical & physiological patient view (`DigitalTwin3D.jsx`, `DigitalTwinModal.jsx`, `digitalTwinService.js`) tracking live vitals, organ status, consciousness, GCS score, ECG rhythm, treatments, medications, and chronological event timeline.
 - **Live ECG & Audio Telemetry**: Real-time heart rate ECG waveform visualization (`HeartRateEcgGraph.jsx`) paired with synthesized monitor beep audio (`heartBeeper.js`).
 - **Offline-First & SMS Fallback Engine**: Supports 4 connectivity modes — `online`, `weak_network`, `offline`, and `sms_fallback` (`offlineSyncService.js`, `OfflineEmergencyTerminal.jsx`, `OfflineSmsBanner.jsx`, `InboundSmsFeed.jsx`) with local queueing, vitals buffering, and role-specific emergency SMS contacts.
-- **GIS Mapping, Green Corridor & Disaster Swarm**: Interactive Leaflet maps (`EmergencyMap.jsx`, `DigitalGreenCorridorMap.jsx`, `DisasterSwarmMap.jsx`), Google Maps handoff helper (`googleMaps.js`), and an emergency map lock screen (`EmergencyMapLockScreen.jsx`).
+- **GIS Mapping, Green Corridor & Multi-Ambulance Swarm**: Interactive Leaflet maps (`EmergencyMap.jsx`, `DigitalGreenCorridorMap.jsx`, `DisasterSwarmMap.jsx`), Google Maps handoff helper (`googleMaps.js`), and an emergency map lock screen (`EmergencyMapLockScreen.jsx`).
 - **LiDAR Obstacle Detector & Smart Rerouting**: Simulated obstacle detection (`LidarObstacleDetector.jsx`), dynamic rerouting (`ReroutingSystem.jsx`), and routing engine utilities (`routingEngine.js`).
 - **Medical QR Identity Card**: Generates scannable emergency patient medical QR codes using `qrcode` (`MedicalQrModal.jsx`) with quick-access summary data.
 - **AI Decision-Support Tools**: Multilingual plain-language prescription simplification (`aiService.js`), trauma history summarization, triage severity evaluation, and in-field guidance (`ParamedicAIAssistant.jsx`) with mandatory medical disclaimers.
@@ -171,5 +171,5 @@ All pre-configured demo accounts in `server/data.js` use password: **`password12
 
 - **Role-Based Access Control (RBAC)**: Separate operational workspaces and permissions for Patients, Doctors, Ambulances, Paramedics, Hospitals, and Control Room Operators.
 - **Audit Logging**: Logs login events, SOS dispatches, break-glass medical access, Digital Twin updates, resource updates, and Green Corridor toggles.
-- **Emergency Numbers (India)**: Ambulance **108** | Unified Emergency / Police / Disaster **112** | Medical Helpline **102**.
+- **Emergency Numbers (India)**: Ambulance **108** | Unified Emergency / Police **112** | Medical Helpline **102**.
 - **Disclaimer**: *Raksha is an academic and Smart India Hackathon (SIH) prototype built for decision support and emergency coordination simulation. AI outputs and telemetry views do not replace qualified medical professionals or official government emergency services.*
